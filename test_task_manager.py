@@ -17,10 +17,16 @@ def test_add_task():
     assert get_tasks() == result
 
 
-@pytest.mark.parametrize("title", ["", " ", "\t\n"])
-def test_reject_empty_task(title):
+def test_reject_empty_task():
     with pytest.raises(ValueError):
-        add_task(title)
+        add_task("")
+
+    assert get_tasks() == []
+
+
+def test_reject_whitespace_only_task():
+    with pytest.raises(ValueError):
+        add_task(" \t\n")
 
     assert get_tasks() == []
 
